@@ -1,0 +1,8 @@
+{
+  "name": "Remix Caisse Tactile \u0026 Gestion de qunquierie",
+  "description": "Système complet de point de vente tactile, écran client, gestion de stock, impression ESC/POS et conformité fiscale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

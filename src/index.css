@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ==========================================================================
+     DESIGN SYSTEM : « ATELIER MARINE & CRAIE » (Square POS / Stripe / Linear)
+     Règle 60-30-10 :
+     - 60% Toile neutre teintée (Craie minérale #F8FAFC / Ardoise abyssale #0B0F19)
+     - 30% Surfaces structurelles (#FFFFFF / #111827) + Bordures fines 1px (#E2E8F0 / #1E293B)
+     - 10% Primaire Bleu Marine Impérial (#1B3B82)
+     ========================================================================== */
+
+  /* Neutres raffinés teintés (< 5% saturation, zéro gris pur) */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #111827;
+  --color-slate-950: #0b0f19;
+
+  /* Couleur primaire distinctive : Bleu Marine Impérial */
+  --color-emerald-50: #f0f4fc;
+  --color-emerald-100: #dce6f9;
+  --color-emerald-200: #bfd2f5;
+  --color-emerald-300: #93b4ed;
+  --color-emerald-400: #5c8ce0;
+  --color-emerald-500: #295ec7;
+  --color-emerald-600: #1b3b82;
+  --color-emerald-700: #142c66;
+  --color-emerald-800: #0f214f;
+  --color-emerald-900: #0b183b;
+  --color-emerald-950: #060e24;
+
+  /* Couleurs sémantiques : Succès (#15803D), Alerte (#D97706), Erreur (#DC2626) */
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-500: #22c55e;
+  --color-green-600: #15803d;
+  --color-green-700: #166534;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Tokens de surface Mode Clair (Défaut) */
+    --ds-canvas: #f8fafc;
+    --ds-surface: #ffffff;
+    --ds-surface-muted: #f1f5f9;
+    --ds-border: #e2e8f0;
+    --ds-primary: #1b3b82;
+    --ds-primary-hover: #142c66;
+    --ds-success: #15803d;
+    --ds-warning: #d97706;
+    --ds-danger: #dc2626;
+    --ds-radius-control: 12px;
+    --ds-radius-card: 16px;
+    --ds-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    --ds-shadow-elevated: 0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark {
+    /* Tokens de surface Mode Sombre */
+    --ds-canvas: #0b0f19;
+    --ds-surface: #111827;
+    --ds-surface-muted: #1e293b;
+    --ds-border: #1e293b;
+    --ds-primary: #295ec7;
+    --ds-primary-hover: #3b73e0;
+    --ds-success: #22c55e;
+    --ds-warning: #f59e0b;
+    --ds-danger: #ef4444;
+    --ds-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --ds-shadow-elevated: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ds-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Micro-interactions fluides (150-200ms, courbe d'accélération naturelle) */
+.ds-transition {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-card-shadow {
+  box-shadow: var(--ds-shadow-card);
+}
+
+.ds-modal-shadow {
+  box-shadow: var(--ds-shadow-elevated);
+}
+
+/* Custom utility for hiding scrollbars while keeping scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thermal Receipt 80mm & Bon de Commande Print Media Query */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-ticket,
+  .printable-ticket *,
+  .printable-po,
+  .printable-po * {
+    visibility: visible;
+  }
+  .printable-ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .printable-po {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 190mm;
+    padding: 8mm;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

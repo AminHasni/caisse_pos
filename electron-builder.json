@@ -1,0 +1,41 @@
+{
+  "appId": "tn.quincaillerie.pos.desktop",
+  "productName": "Quincaillerie POS & Stock",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "!electron/**/*.test.cjs",
+    "package.json"
+  ],
+  "win": {
+    "icon": "electron/assets/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "installerIcon": "electron/assets/icon.ico",
+    "uninstallerIcon": "electron/assets/icon.ico",
+    "installerHeaderIcon": "electron/assets/icon.ico"
+  },
+  "linux": {
+    "icon": "electron/assets/icon.png",
+    "target": ["AppImage"],
+    "category": "Office"
+  }
+}
